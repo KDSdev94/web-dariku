@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Buat Kamu</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Niconne&family=Quicksand:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./src/styles/index.css">
+
+    <!-- Dependencies -->
+    <script src="./src/sweetalert2.min.js"></script>
+    <style>
+        /* CSS Tambahan agar transisi tidak "ngilang" sendiri */
+        .preload,
+        .open {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            transition: opacity 1s ease-in-out, visibility 1s;
+        }
+
+        .container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            transition: opacity 1s ease-in-out, visibility 1s;
+        }
+
+        .preload {
+            z-index: 100;
+            background: url('/assets/bg.webp') center/cover no-repeat;
+        }
+
+        .open {
+            z-index: 90;
+            background: url('/assets/bg.webp') center/cover no-repeat;
+            visibility: hidden;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .open::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 37vh;
+            background: transparent;
+            z-index: 0;
+        }
+
+        .open .star {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .open .star img {
+            position: absolute;
+            width: 20px;
+            animation: anm-btg var(--s) ease-in-out infinite;
+            -webkit-animation: anm-btg var(--s) ease-in-out infinite;
+        }
+
+        .open .star img:nth-child(1) {
+            width: 12px;
+            left: 12%;
+            top: 30%;
+        }
+
+        .open .star img:nth-child(2) {
+            width: 19px;
+            left: 8%;
+            top: 11.2%;
+        }
+
+        .open .star img:nth-child(3) {
+            width: 12px;
+            left: 16%;
+            top: 4.2%;
+        }
+
+        .open .star img:nth-child(4) {
+            width: 12px;
+            right: 41%;
+            top: 2.1%;
+        }
+
+        .open .star img:nth-child(5) {
+            width: 22px;
+            right: 11%;
+            top: 10%;
+        }
+
+        .open .star img:nth-child(6) {
+            width: 23px;
+            right: 7%;
+            top: 28%;
+        }
+
+        .open .star img:nth-child(7) {
+            width: 25px;
+            left: 7%;
+            top: 45%;
+        }
+
+        .open .star img:nth-child(8) {
+            width: 13px;
+            left: 6.5%;
+            top: 56%;
+        }
+
+        .open .star img:nth-child(9) {
+            width: 13px;
+            right: 8%;
+            top: 43%;
+        }
+
+        .open .star img:nth-child(10) {
+            width: 23px;
+            right: 2%;
+            top: 52.5%;
+        }
+
+        .container {
+            z-index: 80;
+            visibility: hidden;
+            opacity: 0;
+            overflow: hidden;
+            background: url('/assets/bg.webp') center/cover no-repeat;
+        }
+
+        #section1 {
+            position: absolute;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Tampilan Card Amplop */
+        .card {
+            background: #efefef;
+            width: min(360px, 90vw);
+            padding: 20px 18px 18px;
+            border-radius: 22px;
+            box-shadow: 0 8px 14px rgba(0, 0, 0, 0.16);
+            text-align: center;
+            cursor: pointer;
+            max-width: 92vw;
+            min-width: 0;
+            z-index: 2;
+            position: relative;
+        }
+
+        .card h2 {
+            font-family: 'Roboto Slab', serif;
+            color: #353535;
+            margin: 0 0 14px;
+            font-size: 26px;
+            line-height: 1.18;
+            font-weight: 700;
+        }
+
+        .card img {
+            width: 168px;
+            margin: 0 0 10px;
+        }
+
+        .card p {
+            font-family: 'Roboto Slab', serif;
+            color: #353535;
+            font-weight: 700;
+            margin: 0;
+            font-size: 26px;
+            line-height: 1.14;
+        }
+
+        .container .content1.show h2,
+        .container .content1.show h1,
+        .container .content1.show .foto,
+        .container .content1.show .name,
+        .container .content1.show button {
+            animation-fill-mode: forwards;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: min(336px, 88vw);
+                max-width: 88vw;
+                padding: 16px 12px 14px;
+                border-radius: 18px;
+            }
+
+            .card h2 {
+                font-size: 22px;
+            }
+
+            .card img {
+                width: 142px;
+                margin-top: 4px;
+            }
+
+            .card p {
+                font-size: 22px;
+            }
+        }
+
+        /* State Active */
+        .is-visible {
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        /* Notebook Content Default Hidden */
+        .content-mid,
+        .content-memory,
+        .content2 {
+            display: none;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 1. LOADING SCREEN -->
+    <div class="preload is-visible">
+        <p style="font-family: 'Quicksand', sans-serif; letter-spacing: 2px;">Tunggu sebentar ya...</p>
+    </div>
+
+    <!-- 2. OPEN CARD (SURAT) -->
+    <div class="open">
+        <div class="star"></div>
+        <div class="card" id="card-click">
+            <h2>Ada Pesan Buat Kamu</h2>
+            <img src="/assets/mail.webp" alt="mail">
+            <p>Tekan Untuk Membuka</p>
+        </div>
+    </div>
+
+    <!-- 3. MAIN CONTENT -->
+    <div class="container">
+        <!-- Sesi Happy Birthday -->
+        <div class="content1" id="section1">
+            <div>
+                <h2>Happy</h2>
+                <h1>Spesial Day</h1>
+            </div>
+            <div class="foto">
+                <img src="/assets/flower1.svg" alt="flower">
+                <img src="/assets/flower2.svg" alt="flower">
+            </div>
+            <div class="name">
+                <h3>Sizhuka</h3>
+            </div>
+            <button type="button" id="klikaku">Klik Aku</button>
+            <div class="star"></div>
+        </div>
+
+        <div class="content-mid" id="section-mid">
+            <div class="mid-bg-decor" aria-hidden="true">
+                <img class="flower tl" src="/assets/flwr.webp" alt="">
+                <img class="flower tr" src="/assets/flwr2.webp" alt="">
+                <img class="flower bl" src="/assets/flwr2.webp" alt="">
+                <img class="flower br" src="/assets/flwr.webp" alt="">
+            </div>
+
+            <div class="mini-window" id="mini-window">
+                <div class="mini-window-head">
+                    <span></span>
+                    <button type="button" class="mini-close" aria-label="Close">×</button>
+                </div>
+                <div class="mini-window-body">
+                    <img id="mini-sticker" src="/stkr/Stiker 16.gif" alt="Sticker" />
+                    <p id="mini-text">Hallo Sayang 👋🏻</p>
+                    <button type="button" id="mini-ok">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-memory" id="section-memory">
+            <div class="memory-bg-decor" aria-hidden="true">
+                <img class="memory-flower tl" src="/assets/flwr.webp" alt="">
+                <img class="memory-flower tr" src="/assets/flwr2.webp" alt="">
+                <img class="memory-flower bl" src="/assets/flwr2.webp" alt="">
+                <img class="memory-flower br" src="/assets/flwr.webp" alt="">
+            </div>
+
+            <div class="memory-shell">
+                <h2>Timeline Perjalanan Kita</h2>
+                <p class="memory-subtitle">Dari awal kenal sampai hari spesial ini.</p>
+
+                <div class="countdown-box" aria-live="polite">
+                    <h3>Sudah Berapa Lama Kita Kenal</h3>
+                    <div class="countdown-grid">
+                        <div class="countdown-main"><strong id="count-days">0</strong><span>Hari</span></div>
+                    </div>
+                </div>
+
+                <div class="memory-track" id="memory-track" aria-label="Timeline Memori"></div>
+
+                <button type="button" id="to-paper">Lanjut Baca Surat</button>
+            </div>
+        </div>
+
+        <!-- Sesi Notebook (Animasi Ngetik) -->
+        <div class="content2" id="section2">
+            <div class="paper-decor" aria-hidden="true">
+                <img class="blob-left" src="/assets/uwel.svg" alt="">
+                <img class="blob-right" src="/assets/uwel.svg" alt="">
+                <img class="corner tl" src="/assets/trumpet.svg" alt="">
+                <img class="corner tr" src="/assets/trumpet.svg" alt="">
+                <img class="corner bl" src="/assets/str.webp" alt="">
+                <img class="corner br" src="/assets/str.webp" alt="">
+            </div>
+            <div class="paper-container">
+                <div class="paper">
+                    <div class="paper-content">
+                        <textarea id="typepaper" disabled></textarea>
+                    </div>
+                </div>
+                <div class="paper-nav" aria-label="Paper page controls">
+                    <button type="button" id="paper-prev" class="paper-nav-btn" aria-label="Previous page">&#10094;</button>
+                    <span id="paper-page-indicator" class="paper-page-indicator">1 / 1</span>
+                    <button type="button" id="paper-next" class="paper-nav-btn" aria-label="Next page">&#10095;</button>
+                </div>
+                <button type="button" id="wa">Kirim Pesan</button>
+            </div>
+
+            <div class="send-dialog" id="send-dialog" aria-hidden="true">
+                <div class="send-window" role="dialog" aria-modal="true" aria-labelledby="send-dialog-title">
+                    <div class="send-window-head">
+                        <span></span>
+                        <button type="button" class="send-close" id="send-close" aria-label="Close">×</button>
+                    </div>
+                    <div class="send-window-body">
+                        <h3 id="send-dialog-title">Ketik pesan disini</h3>
+                        <textarea id="send-input" placeholder="Tulis pesan kamu..."></textarea>
+                        <button type="button" id="send-submit">Kirim</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
