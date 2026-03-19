@@ -7,7 +7,7 @@ export const config = {
         "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80"
     ], // Optional slideshow photos (max 3), fallback to `foto`
-    musik: "https://dekatutorial.github.io/musik/Cut.mp3", // Can be replaced with local /assets/musik.mp3
+    musik: "/bgm.mp3", // Local BGM from public/bgm.mp3
     noWhatsapp: "", // Your WhatsApp number (e.g., "628xxx")
     pesanWA: "",
     timelineMemori: [

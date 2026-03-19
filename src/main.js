@@ -109,6 +109,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const musicPlayer = new Audio(config.musik);
     musicPlayer.loop = true;
+    musicPlayer.preload = 'auto';
+    musicPlayer.volume = 0.85;
+
+    const tryAutoPlayBgm = async () => {
+        try {
+            await musicPlayer.play();
+        } catch (_err) {
+            // Browser autoplay policy may block until first gesture.
+        }
+    };
+
+    const unlockBgmOnFirstGesture = () => {
+        tryAutoPlayBgm();
+    };
+
+    document.addEventListener('pointerdown', unlockBgmOnFirstGesture, { once: true });
+    document.addEventListener('touchstart', unlockBgmOnFirstGesture, { once: true });
+    document.addEventListener('keydown', unlockBgmOnFirstGesture, { once: true });
+
+    setTimeout(() => {
+        tryAutoPlayBgm();
+    }, 250);
 
     // 4. Klik Tombol "Klik Aku" -> Transisi ke Notebook (Animasi Ngetik)
     klikAkuBtn.onclick = async () => {
